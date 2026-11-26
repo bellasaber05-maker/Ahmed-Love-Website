@@ -9,11 +9,17 @@
 }
 
 body {
-    background: #050505;
-    color: white;
+    background: #080304;
+    color: #fff;
     font-family: 'Poppins', sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
 }
 
 
@@ -21,15 +27,22 @@ body {
    FLOATING HEARTS
 ========================= */
 
-.floating-hearts span {
+.floating-hearts {
     position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-hearts span {
+    position: absolute;
     bottom: -50px;
-    color: #ff5ca8;
+    color: #8b001f;
     font-size: 25px;
     opacity: 0.5;
-    animation: floatUp 10s linear infinite;
-    z-index: 0;
-    pointer-events: none;
+    animation: floatHeart 12s linear infinite;
+    text-shadow: 0 0 15px #8b001f;
 }
 
 .floating-hearts span:nth-child(1) {
@@ -38,31 +51,28 @@ body {
 }
 
 .floating-hearts span:nth-child(2) {
-    left: 25%;
-    animation-delay: 2s;
+    left: 30%;
+    animation-delay: 3s;
+    font-size: 35px;
 }
 
 .floating-hearts span:nth-child(3) {
-    left: 45%;
-    animation-delay: 4s;
+    left: 55%;
+    animation-delay: 6s;
 }
 
 .floating-hearts span:nth-child(4) {
-    left: 65%;
-    animation-delay: 1s;
+    left: 75%;
+    animation-delay: 2s;
+    font-size: 30px;
 }
 
 .floating-hearts span:nth-child(5) {
-    left: 80%;
-    animation-delay: 3s;
-}
-
-.floating-hearts span:nth-child(6) {
     left: 90%;
-    animation-delay: 5s;
+    animation-delay: 8s;
 }
 
-@keyframes floatUp {
+@keyframes floatHeart {
     0% {
         transform: translateY(0) rotate(0deg);
         opacity: 0;
@@ -80,104 +90,98 @@ body {
 
 
 /* =========================
-   BUTTONS
+   MAIN CONTAINER
 ========================= */
 
-button,
-.button-link {
-    background: linear-gradient(135deg, #ff4f9a, #d62978);
-    color: white;
-    border: none;
-    padding: 13px 28px;
-    border-radius: 30px;
-    font-size: 15px;
-    font-family: 'Poppins', sans-serif;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-    transition: 0.3s;
-    box-shadow: 0 0 18px rgba(255, 79, 154, 0.25);
-}
-
-button:hover,
-.button-link:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0 25px #ff4f9a;
-}
-
-
-/* =========================
-   HOME PAGE
-========================= */
-
-.home-page {
+.main-container {
+    position: relative;
+    z-index: 1;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 25px;
-    position: relative;
-    z-index: 1;
-}
-
-
-/* PASSWORD BOX */
-
-.password-box {
-    text-align: center;
-    width: 100%;
-    max-width: 450px;
-    padding: 40px 25px;
-    border: 1px solid rgba(255, 79, 154, 0.4);
-    border-radius: 25px;
-    background: rgba(20, 10, 18, 0.8);
-    box-shadow: 0 0 35px rgba(255, 79, 154, 0.12);
-}
-
-.small-heart {
-    color: #ff4f9a;
-    font-size: 55px;
-    margin-bottom: 10px;
-}
-
-.password-box h1 {
-    font-family: 'Great Vibes', cursive;
-    color: #ff75b5;
-    font-size: 48px;
-    margin-bottom: 12px;
-}
-
-.password-box p {
-    color: #d6c6d0;
-    margin-bottom: 20px;
-}
-
-.password-box input {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    margin: 25px 0 18px;
-    border: 1px solid #ff5ca8;
-    border-radius: 25px;
-    outline: none;
-    background: #100b10;
-    color: white;
-    text-align: center;
-    font-size: 15px;
-}
-
-.password-box input:focus {
-    box-shadow: 0 0 15px rgba(255, 79, 154, 0.3);
-}
-
-#errorMessage {
-    color: #ff75b5;
-    margin-top: 15px;
 }
 
 
 /* =========================
-   HEART SCREEN
+   PASSWORD SCREEN
+========================= */
+
+.password-screen {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px 30px;
+    text-align: center;
+    background: rgba(80, 0, 20, 0.15);
+    border: 1px solid #65001b;
+    border-radius: 25px;
+    box-shadow: 0 0 35px rgba(100, 0, 30, 0.25);
+    backdrop-filter: blur(10px);
+}
+
+.lock-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.password-screen h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    color: #a00032;
+    text-shadow: 0 0 15px #65001b;
+    margin-bottom: 15px;
+}
+
+.welcome-text {
+    color: #d8b8c2;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.password-screen input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 30px;
+    border: 1px solid #700022;
+    background: #15080c;
+    color: white;
+    text-align: center;
+    font-size: 15px;
+    outline: none;
+}
+
+.password-screen input:focus {
+    box-shadow: 0 0 15px rgba(139, 0, 31, 0.5);
+}
+
+button {
+    padding: 14px 25px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #850026, #4d0017);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(100, 0, 30, 0.3);
+}
+
+button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 25px #850026;
+}
+
+#errorMessage {
+    color: #ff8da8;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+
+/* =========================
+   SURPRISE SCREEN
 ========================= */
 
 .surprise-screen {
@@ -186,39 +190,85 @@ button:hover,
     align-items: center;
     text-align: center;
     width: 100%;
-    max-width: 450px;
-    padding: 40px 25px;
-    animation: appear 1s ease;
+    max-width: 650px;
+    padding: 30px 15px;
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.surprise-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    color: #a00032;
+    text-shadow: 0 0 20px #65001b;
+    margin-bottom: 15px;
 }
 
-.top-text {
-    color: #ff75b5;
-    font-size: 18px;
+.surprise-text {
+    color: #d8b8c2;
+    font-size: 15px;
+    line-height: 1.8;
     margin-bottom: 20px;
 }
 
 
-/* RED HEART */
+/* =========================
+   SISTERS HUGGING
+========================= */
+
+.sisters-hug {
+    position: relative;
+    margin: 15px 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.hug-emoji {
+    font-size: 75px;
+    filter: drop-shadow(0 0 15px #65001b);
+    animation: gentleHug 2.5s ease-in-out infinite;
+}
+
+.hug-heart {
+    color: #a00032;
+    font-size: 30px;
+    text-shadow: 0 0 15px #850026;
+    animation: heartBeat 1.5s infinite;
+}
+
+@keyframes gentleHug {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+
+/* =========================
+   HEART ANIMATION
+========================= */
 
 .heart-container {
-    width: 260px;
-    height: 260px;
     position: relative;
+    width: 220px;
+    height: 220px;
     display: flex;
     justify-content: center;
     align-items: center;
+    margin: 10px 0 20px;
 }
 
 .heart-svg {
@@ -228,20 +278,15 @@ button:hover,
 }
 
 .heart-path {
-    fill: rgba(255, 0, 50, 0.10);
-
-    stroke: #ff1744;
+    fill: rgba(139, 0, 31, 0.12);
+    stroke: #a00032;
     stroke-width: 4;
-
     stroke-linecap: round;
     stroke-linejoin: round;
-
     stroke-dasharray: 600;
     stroke-dashoffset: 600;
-
     animation: drawHeart 4s ease forwards;
-
-    filter: drop-shadow(0 0 12px #ff1744);
+    filter: drop-shadow(0 0 12px #850026);
 }
 
 @keyframes drawHeart {
@@ -250,22 +295,14 @@ button:hover,
     }
 }
 
-
-/* HAMODY INSIDE HEART */
-
 .ahmed-name {
     position: absolute;
-
-    color: #ff8a9b;
-
+    color: #e5a0b5;
     font-family: 'Great Vibes', cursive;
     font-size: 48px;
-
     opacity: 0;
-
     animation: showName 1.5s ease 3s forwards;
-
-    text-shadow: 0 0 15px #ff1744;
+    text-shadow: 0 0 15px #850026;
 }
 
 @keyframes showName {
@@ -274,9 +311,11 @@ button:hover,
     }
 }
 
-.little-note {
-    color: #e2c7d7;
-    margin: 20px 0;
+.love-text {
+    color: #d8b8c2;
+    font-size: 14px;
+    margin-bottom: 25px;
+    line-height: 1.8;
 }
 
 
@@ -289,7 +328,7 @@ button:hover,
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 45px 20px;
+    padding: 30px 20px;
     position: relative;
     z-index: 1;
 }
@@ -297,64 +336,117 @@ button:hover,
 .letter-card {
     width: 100%;
     max-width: 780px;
-    background: rgba(22, 14, 23, 0.95);
-    border: 1px solid rgba(255, 79, 154, 0.45);
+    padding: 40px 30px;
+    background: rgba(80, 0, 20, 0.12);
+    border: 1px solid #65001b;
     border-radius: 25px;
-    padding: 45px 40px;
+    box-shadow: 0 0 30px rgba(100, 0, 30, 0.2);
     text-align: center;
-    box-shadow: 0 0 35px rgba(255, 79, 154, 0.13);
 }
 
-.letter-card h1 {
-    color: #ff75b5;
+.letter-heading {
     font-family: 'Great Vibes', cursive;
-    font-size: 52px;
-    margin-bottom: 25px;
+    font-size: 58px;
+    color: #a00032;
+    margin-bottom: 10px;
 }
 
-.arabic-title {
+.letter-subtitle {
     font-family: 'Cairo', sans-serif;
-    color: #ff75b5;
-    font-size: 23px;
-    margin-bottom: 15px;
-    text-align: center;
+    color: #d8b8c2;
+    font-size: 16px;
+    margin-bottom: 35px;
 }
 
 .arabic-message {
     font-family: 'Cairo', sans-serif;
     font-size: 17px;
-    line-height: 2.2;
-    color: #f3e8ef;
+    line-height: 2.3;
     text-align: center;
-    margin-bottom: 25px;
-}
-
-.divider {
-    color: #ff75b5;
-    font-size: 25px;
-    margin: 25px 0;
-}
-
-.english-title {
-    color: #ff75b5;
-    font-size: 21px;
-    margin-bottom: 15px;
-    text-align: center;
-}
-
-.english-message {
-    color: #f3e8ef;
-    font-size: 15px;
-    line-height: 2;
-    text-align: center;
+    color: #f5eaf0;
     margin-bottom: 30px;
 }
 
-.ending {
+.english-message {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 2.1;
+    text-align: center;
+    color: #f5eaf0;
+    margin-bottom: 30px;
+}
+
+.message-divider {
+    color: #a00032;
+    font-size: 24px;
+    letter-spacing: 8px;
+    margin: 30px 0;
+}
+
+.letter-ending {
     font-family: 'Great Vibes', cursive;
-    color: #ff75b5;
-    font-size: 30px;
-    margin: 25px 0;
+    color: #a00032;
+    font-size: 35px;
+    margin: 35px 0 25px;
+}
+
+
+/* =========================
+   SCRATCH PHOTO
+========================= */
+
+.scratch-section {
+    margin-top: 55px;
+    text-align: center;
+}
+
+.scratch-section h2 {
+    font-family: 'Great Vibes', cursive;
+    color: #a00032;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.scratch-section p {
+    color: #d8b8c2;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.scratch-container {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    aspect-ratio: 4 / 5;
+    margin: auto;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid #850026;
+    box-shadow: 0 0 25px rgba(100, 0, 30, 0.3);
+}
+
+.scratch-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+#scratchCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: crosshair;
+}
+
+.scratch-hint {
+    font-family: 'Great Vibes', cursive;
+    font-size: 27px !important;
+    color: #a00032 !important;
+    margin-top: 18px !important;
 }
 
 
@@ -375,97 +467,117 @@ button:hover,
 .reply-card {
     width: 100%;
     max-width: 550px;
-    text-align: center;
     padding: 40px 30px;
-    border: 1px solid rgba(255, 79, 154, 0.4);
+    text-align: center;
+    background: rgba(80, 0, 20, 0.12);
+    border: 1px solid #65001b;
     border-radius: 25px;
-    background: rgba(22, 14, 23, 0.95);
-    box-shadow: 0 0 35px rgba(255, 79, 154, 0.13);
+    box-shadow: 0 0 30px rgba(100, 0, 30, 0.2);
 }
 
 .reply-card h1 {
     font-family: 'Great Vibes', cursive;
-    color: #ff75b5;
-    font-size: 48px;
-    margin-bottom: 12px;
+    color: #a00032;
+    font-size: 55px;
+    margin-bottom: 15px;
 }
 
 .reply-description {
-    color: #e4cbd9;
+    color: #d8b8c2;
     line-height: 1.8;
-    margin-bottom: 15px;
+    margin-bottom: 25px;
 }
 
 .envelope {
     font-size: 55px;
-    margin: 20px;
+    margin-bottom: 20px;
 }
 
 .reply-card textarea {
     width: 100%;
-    height: 180px;
-    resize: vertical;
-    padding: 15px;
-    margin-bottom: 20px;
-    border: 1px solid #ff5ca8;
-    border-radius: 18px;
-    outline: none;
-    background: #100b10;
+    min-height: 180px;
+    padding: 18px;
+    border: 1px solid #700022;
+    border-radius: 15px;
+    background: #15080c;
     color: white;
-    font-family: 'Cairo', sans-serif;
-    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+    margin-bottom: 20px;
 }
 
-.reply-card textarea::placeholder {
-    color: #b99aaa;
+.reply-card textarea:focus {
+    box-shadow: 0 0 15px rgba(139, 0, 31, 0.4);
 }
 
-#replyStatus {
-    color: #ff75b5;
-    margin-top: 18px;
-    line-height: 1.8;
+.reply-card button {
+    width: 100%;
 }
 
 .back-link {
-    display: block;
-    color: #ff75b5;
-    text-decoration: none;
+    display: inline-block;
     margin-top: 25px;
-}
-
-.back-link:hover {
-    text-decoration: underline;
+    color: #a00032;
+    text-decoration: none;
 }
 
 
 /* =========================
-   MOBILE RESPONSIVE
+   MOBILE
 ========================= */
 
 @media (max-width: 600px) {
+
+    .password-screen {
+        padding: 30px 20px;
+    }
+
+    .password-screen h1 {
+        font-size: 45px;
+    }
+
+    .surprise-title {
+        font-size: 43px;
+    }
+
+    .hug-emoji {
+        font-size: 60px;
+    }
+
+    .heart-container {
+        width: 190px;
+        height: 190px;
+    }
+
+    .ahmed-name {
+        font-size: 42px;
+    }
 
     .letter-card {
         padding: 30px 20px;
     }
 
-    .letter-card h1 {
-        font-size: 42px;
+    .letter-heading {
+        font-size: 45px;
     }
 
     .arabic-message {
         font-size: 15px;
+        line-height: 2.1;
     }
 
     .english-message {
-        font-size: 14px;
-    }
-
-    .heart-container {
-        width: 220px;
-        height: 220px;
+        font-size: 13px;
+        line-height: 1.9;
     }
 
     .reply-card {
         padding: 30px 20px;
     }
-}ٍ
+
+    .reply-card h1 {
+        font-size: 45px;
+    }
+}
