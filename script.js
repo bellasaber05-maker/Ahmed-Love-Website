@@ -1,191 +1,98 @@
-// =========================
-// PASSWORD
-// =========================
-
+// Password
 const secretPassword = "bella";
 
 function checkPassword() {
-
-    const password = document.getElementById("passwordInput").value;
-
+    const passwordInput = document.getElementById("passwordInput");
     const errorMessage = document.getElementById("errorMessage");
+    const passwordScreen = document.getElementById("passwordScreen");
+    const surpriseScreen = document.getElementById("surpriseScreen");
 
-    if (password === secretPassword) {
-
-        document.getElementById("passwordScreen").style.display = "none";
-
-        document.getElementById("surpriseScreen").style.display = "flex";
-
+    if (passwordInput.value === secretPassword) {
+        passwordScreen.style.display = "none";
+        surpriseScreen.style.display = "block";
     } else {
-
-        errorMessage.textContent = "Wrong password! Try again ♡";
-
+        errorMessage.textContent = "Wrong password! Try again ❤️";
+        passwordInput.value = "";
     }
-
 }
 
-
-// =========================
-// GO TO MESSAGE
-// =========================
-
+// Go to message page
 function goToMessage() {
-
     window.location.href = "message.html";
-
 }
 
+// Scratch to reveal photo
+const scratchCanvas = document.getElementById("scratchCanvas");
 
-// =========================
-// SCRATCH PHOTO
-// =========================
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const canvas = document.getElementById("scratchCanvas");
-
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
+if (scratchCanvas) {
+    const ctx = scratchCanvas.getContext("2d");
 
     let isScratching = false;
 
-    let lastX = 0;
-    let lastY = 0;
-
-
     function setupCanvas() {
+        const container = scratchCanvas.parentElement;
 
-        const rect = canvas.getBoundingClientRect();
-
-        const dpr = window.devicePixelRatio || 1;
-
-        canvas.width = rect.width * dpr;
-        canvas.height = rect.height * dpr;
-
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        scratchCanvas.width = container.offsetWidth;
+        scratchCanvas.height = container.offsetHeight;
 
         ctx.globalCompositeOperation = "source-over";
 
         const gradient = ctx.createLinearGradient(
             0,
             0,
-            rect.width,
-            rect.height
+            scratchCanvas.width,
+            scratchCanvas.height
         );
 
-        gradient.addColorStop(0, "#850026");
-        gradient.addColorStop(0.5, "#5c001b");
-        gradient.addColorStop(1, "#30000e");
+        gradient.addColorStop(0, "#65001b");
+        gradient.addColorStop(0.5, "#a00032");
+        gradient.addColorStop(1, "#35000f");
 
         ctx.fillStyle = gradient;
-
         ctx.fillRect(
             0,
             0,
-            rect.width,
-            rect.height
+            scratchCanvas.width,
+            scratchCanvas.height
         );
 
-        ctx.fillStyle = "#f5dce5";
-
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 22px Arial";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
 
-        ctx.font = "24px cursive";
-
         ctx.fillText(
             "Scratch to Reveal ♡",
-            rect.width / 2,
-            rect.height / 2
+            scratchCanvas.width / 2,
+            scratchCanvas.height / 2
         );
-
     }
 
-
-    function getPosition(event) {
-
-        const rect = canvas.getBoundingClientRect();
-
-        return {
-            x: event.clientX - rect.left,
-            y: event.clientY - rect.top
-        };
-
-    }
-
-
-    function scratch(event) {
-
+    function scratch(e) {
         if (!isScratching) return;
 
-        const position = getPosition(event);
+        const rect = scratchCanvas.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
 
         ctx.globalCompositeOperation = "destination-out";
 
-        ctx.lineWidth = 48;
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-
         ctx.beginPath();
-
-        ctx.moveTo(lastX, lastY);
-
-        ctx.lineTo(position.x, position.y);
-
-        ctx.stroke();
-
-        ctx.beginPath();
-
-        ctx.arc(
-            position.x,
-            position.y,
-            24,
-            0,
-            Math.PI * 2
-        );
-
+        ctx.arc(x, y, 25, 0, Math.PI * 2);
         ctx.fill();
-
-        lastX = position.x;
-        lastY = position.y;
-
     }
 
-
-    canvas.addEventListener("pointerdown", function (event) {
-
+    scratchCanvas.addEventListener("pointerdown", function (e) {
         isScratching = true;
-
-        canvas.setPointerCapture(event.pointerId);
-
-        const position = getPosition(event);
-
-        lastX = position.x;
-        lastY = position.y;
-
-        scratch(event);
-
+        scratch(e);
     });
 
+    scratchCanvas.addEventListener("pointermove", scratch);
 
-    canvas.addEventListener("pointermove", scratch);
-
-
-    canvas.addEventListener("pointerup", function () {
-
+    window.addEventListener("pointerup", function () {
         isScratching = false;
-
     });
-
-
-    canvas.addEventListener("pointercancel", function () {
-
-        isScratching = false;
-
-    });
-
 
     setupCanvas();
-
-});
+}
