@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Secret ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Floating Hearts -->
+    <div class="floating-hearts">
+        <span>♡</span>
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+    </div>
+
+    <main class="home-page">
+
+        <!-- Password Screen -->
+        <section class="password-box" id="passwordScreen">
+
+            <div class="small-heart">♡</div>
+
+            <h1>A Little Secret</h1>
+
+            <p>Something beautiful is waiting for you...</p>
+
+            <input
+                type="password"
+                id="passwordInput"
+                placeholder="Enter the secret password"
+                onkeydown="if(event.key === 'Enter') checkPassword()"
+            >
+
+            <button onclick="checkPassword()">
+                Unlock My Heart ♡
+            </button>
+
+            <p id="errorMessage"></p>
+
+        </section>
+
+
+        <!-- Heart Screen -->
+        <section class="surprise-screen" id="surpriseScreen">
+
+            <p class="top-text">
+                A little piece of my heart...
+            </p>
+
+            <div class="heart-container">
+
+                <svg viewBox="0 0 200 200" class="heart-svg">
+
+                    <path
+                        d="M100 175 C20 110 10 60 50 35 C75 15 100 40 100 55 C100 40 125 15 150 35 C190 60 180 110 100 175 Z"
+                        class="heart-path"
+                    />
+
+                </svg>
+
+                <h2 class="ahmed-name">
+                    Hamody
+                </h2>
+
+            </div>
+
+            <p class="little-note">
+                You have a special place in my heart ♡
+            </p>
+
+            <button onclick="goToMessage()">
+                Open My Heart 💌
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

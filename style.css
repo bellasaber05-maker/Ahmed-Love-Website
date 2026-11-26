@@ -1,0 +1,471 @@
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.floating-hearts span {
+    position: fixed;
+    bottom: -50px;
+    color: #ff5ca8;
+    font-size: 25px;
+    opacity: 0.5;
+    animation: floatUp 10s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.floating-hearts span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-hearts span:nth-child(2) {
+    left: 25%;
+    animation-delay: 2s;
+}
+
+.floating-hearts span:nth-child(3) {
+    left: 45%;
+    animation-delay: 4s;
+}
+
+.floating-hearts span:nth-child(4) {
+    left: 65%;
+    animation-delay: 1s;
+}
+
+.floating-hearts span:nth-child(5) {
+    left: 80%;
+    animation-delay: 3s;
+}
+
+.floating-hearts span:nth-child(6) {
+    left: 90%;
+    animation-delay: 5s;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+button,
+.button-link {
+    background: linear-gradient(135deg, #ff4f9a, #d62978);
+    color: white;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+    box-shadow: 0 0 18px rgba(255, 79, 154, 0.25);
+}
+
+button:hover,
+.button-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px #ff4f9a;
+}
+
+
+/* =========================
+   HOME PAGE
+========================= */
+
+.home-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* PASSWORD BOX */
+
+.password-box {
+    text-align: center;
+    width: 100%;
+    max-width: 450px;
+    padding: 40px 25px;
+    border: 1px solid rgba(255, 79, 154, 0.4);
+    border-radius: 25px;
+    background: rgba(20, 10, 18, 0.8);
+    box-shadow: 0 0 35px rgba(255, 79, 154, 0.12);
+}
+
+.small-heart {
+    color: #ff4f9a;
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.password-box h1 {
+    font-family: 'Great Vibes', cursive;
+    color: #ff75b5;
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.password-box p {
+    color: #d6c6d0;
+    margin-bottom: 20px;
+}
+
+.password-box input {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 25px 0 18px;
+    border: 1px solid #ff5ca8;
+    border-radius: 25px;
+    outline: none;
+    background: #100b10;
+    color: white;
+    text-align: center;
+    font-size: 15px;
+}
+
+.password-box input:focus {
+    box-shadow: 0 0 15px rgba(255, 79, 154, 0.3);
+}
+
+#errorMessage {
+    color: #ff75b5;
+    margin-top: 15px;
+}
+
+
+/* =========================
+   HEART SCREEN
+========================= */
+
+.surprise-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 450px;
+    padding: 40px 25px;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.top-text {
+    color: #ff75b5;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+
+/* RED HEART */
+
+.heart-container {
+    width: 260px;
+    height: 260px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.heart-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.heart-path {
+    fill: rgba(255, 0, 50, 0.10);
+
+    stroke: #ff1744;
+    stroke-width: 4;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+
+    animation: drawHeart 4s ease forwards;
+
+    filter: drop-shadow(0 0 12px #ff1744);
+}
+
+@keyframes drawHeart {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+
+/* HAMODY INSIDE HEART */
+
+.ahmed-name {
+    position: absolute;
+
+    color: #ff8a9b;
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+
+    opacity: 0;
+
+    animation: showName 1.5s ease 3s forwards;
+
+    text-shadow: 0 0 15px #ff1744;
+}
+
+@keyframes showName {
+    to {
+        opacity: 1;
+    }
+}
+
+.little-note {
+    color: #e2c7d7;
+    margin: 20px 0;
+}
+
+
+/* =========================
+   MESSAGE PAGE
+========================= */
+
+.letter-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.letter-card {
+    width: 100%;
+    max-width: 780px;
+    background: rgba(22, 14, 23, 0.95);
+    border: 1px solid rgba(255, 79, 154, 0.45);
+    border-radius: 25px;
+    padding: 45px 40px;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(255, 79, 154, 0.13);
+}
+
+.letter-card h1 {
+    color: #ff75b5;
+    font-family: 'Great Vibes', cursive;
+    font-size: 52px;
+    margin-bottom: 25px;
+}
+
+.arabic-title {
+    font-family: 'Cairo', sans-serif;
+    color: #ff75b5;
+    font-size: 23px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.arabic-message {
+    font-family: 'Cairo', sans-serif;
+    font-size: 17px;
+    line-height: 2.2;
+    color: #f3e8ef;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.divider {
+    color: #ff75b5;
+    font-size: 25px;
+    margin: 25px 0;
+}
+
+.english-title {
+    color: #ff75b5;
+    font-size: 21px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.english-message {
+    color: #f3e8ef;
+    font-size: 15px;
+    line-height: 2;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.ending {
+    font-family: 'Great Vibes', cursive;
+    color: #ff75b5;
+    font-size: 30px;
+    margin: 25px 0;
+}
+
+
+/* =========================
+   REPLY PAGE
+========================= */
+
+.reply-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.reply-card {
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
+    padding: 40px 30px;
+    border: 1px solid rgba(255, 79, 154, 0.4);
+    border-radius: 25px;
+    background: rgba(22, 14, 23, 0.95);
+    box-shadow: 0 0 35px rgba(255, 79, 154, 0.13);
+}
+
+.reply-card h1 {
+    font-family: 'Great Vibes', cursive;
+    color: #ff75b5;
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.reply-description {
+    color: #e4cbd9;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.envelope {
+    font-size: 55px;
+    margin: 20px;
+}
+
+.reply-card textarea {
+    width: 100%;
+    height: 180px;
+    resize: vertical;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ff5ca8;
+    border-radius: 18px;
+    outline: none;
+    background: #100b10;
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+}
+
+.reply-card textarea::placeholder {
+    color: #b99aaa;
+}
+
+#replyStatus {
+    color: #ff75b5;
+    margin-top: 18px;
+    line-height: 1.8;
+}
+
+.back-link {
+    display: block;
+    color: #ff75b5;
+    text-decoration: none;
+    margin-top: 25px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    .letter-card {
+        padding: 30px 20px;
+    }
+
+    .letter-card h1 {
+        font-size: 42px;
+    }
+
+    .arabic-message {
+        font-size: 15px;
+    }
+
+    .english-message {
+        font-size: 14px;
+    }
+
+    .heart-container {
+        width: 220px;
+        height: 220px;
+    }
+
+    .reply-card {
+        padding: 30px 20px;
+    }
+}ٍ
